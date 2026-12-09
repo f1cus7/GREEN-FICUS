@@ -14,30 +14,108 @@
   </head>
   <body>
     <header>
-      <div id="logo"><a href="#logo">GREEN FICUS</a></div>
+      <div id="logo"><a href="#hero">GREEN FICUS</a></div>
       <div id="links-container"></div>
       <div id="cartBtnContainer">
         <button id="cartBtn"><img src="/assets/images/cart.svg" /></button>
       </div>
     </header>
     <main id="main">
-      <div id="hero">
+      <section id="hero">
         <div class="container">
-        <div class="hero-inner">
-          <h1>Добавьте немного природы в своё пространство</h1>
-          <p>
-            Комнатные растения, стильные кашпо и всё необходимое для создания
-            уютного зелёного уголка
-          </p>
-          <div><a href="#catalog">Смотреть каталог</a></div>
+          <div class="hero-inner">
+            <h1>Добавьте немного природы в своё пространство</h1>
+            <p>
+              Комнатные растения, стильные кашпо и всё необходимое для создания
+              уютного зелёного уголка
+            </p>
+            <div><a href="#catalog">Смотреть каталог</a></div>
+          </div>
         </div>
-        </div>
-      </div>
-      <div id="advantages">
-        <h2>Преимущества</h2>
-        <div class="advantages-container"></div>
+      </section>
+      <div class="container">
+        <section id="advantages">
+          <h2>Преимущества</h2>
+          <div class="advantages-container">
+            <div class="advantages-card">Здоровые и проверенные растения</div>
+            <div class="advantages-card">Бережная упаковка</div>
+            <div class="advantages-card">Подробные рекомендации по уходу</div>
+            <div class="advantages-card">Большой выбор аксессуаров</div>
+          </div>
+        </section>
+        <section class="catalog-container">
+          <h2>Каталог</h2>
+          <div class="catalog-navigation">
+            <input
+              id="catalogInput"
+              placeholder="Введите для поиска ..."
+              type="search"
+            />
+            <select id="selectFilter">
+              <option value="all">Все категории</option>
+            </select>
+
+            <select id="selectSort">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="name-asc">По названию (А–Я)</option>
+              <option value="name-desc">По названию (Я–А)</option>
+            </select>
+          </div>
+          <div class="catalog"></div>
+        </section>
+        <section class="map">
+          <h2>Как нас найти?</h2>
+          <div class="map-container">
+            <div class="map-container-left">
+              <script
+                type="text/javascript"
+                charset="utf-8"
+                async
+                src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3Afa6ce4debe3f92b1991b217205d57c44c32a13d2cbf5c15b0660e6cc6fc8f066&amp;width=auto&amp;height=auto&amp;lang=ru_RU&amp;scroll=true"
+              ></script>
+            </div>
+            <div class="map-container-right">
+              <h3>
+                <span>GREEN FICUS</span> — немного природы в ритме города.
+              </h3>
+              <p class="map-desc">
+                Загляните в наш магазин в Санта-Монике. Поможем подобрать
+                растения для вашего пространства, найти подходящее кашпо и
+                выбрать всё необходимое для ухода.
+              </p>
+              <div class="map-adres">
+                <p class="map-adres-head">Наш адрес:</p>
+                <p class="map-adres-body">Downtown Santa Monica, California</p>
+              </div>
+              <div class="map-time">
+                <p class="map-time-head">Время работы:</p>
+                <p class="map-time-body">Ежедневно: 10:00–21:00</p>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
+    <footer>
+      <div class="container">
+        <div class="footer-col-name"><a href="#hero">GREEN FICUS</a></div>
+        <div class="footer-col-links">
+          <a href="https://github.com/f1cus7" target="_blank">github/f1cus7</a
+          ><a href="https://github.com/f1cus7/GREEN-FICUS" target="_blank"
+            >f1cus7/GREEN-FICUS</a
+          >
+        </div>
+        <div class="footer-col-desc">
+          Под конец 26-го года очень трудно не то что писать код руками - даже
+          это предложение хочется отдать ChatGPT. Но мне очень понравилось вновь
+          собственноручно создать что-либо. В этом проекте дизайн, вёрстка и
+          логика полностью сделаны своими руками, и меня очень радует, что я не
+          разучился писать код.
+        </div>
+      </div>
+    </footer>
 
     <script src="js/script.js" defer></script>
   </body>

@@ -12,7 +12,7 @@ const products = [
     category: "plants",
     description: "Тропическое растение с крупными резными листьями.",
     price: 2490,
-    image: "./assets/images/product-01.webp",
+    image: "./assets/images/bg.jpg",
     light: "Яркий рассеянный свет",
     watering: "После подсыхания верхнего слоя грунта",
     difficulty: "Средняя",
@@ -23,7 +23,7 @@ const products = [
     category: "plants",
     description: "Неприхотливое растение с плотными глянцевыми листьями.",
     price: 1890,
-    image: "./assets/images/product-02.webp",
+    image: "./assets/images/bg.jpg",
     light: "Рассеянный свет или полутень",
     watering: "После полного подсыхания грунта",
     difficulty: "Лёгкая",
@@ -34,7 +34,7 @@ const products = [
     category: "plants",
     description: "Стильное растение с вертикальными мечевидными листьями.",
     price: 1290,
-    image: "./assets/images/product-03.webp",
+    image: "./assets/images/bg.jpg",
     light: "От полутени до яркого рассеянного света",
     watering: "После полного просыхания грунта",
     difficulty: "Лёгкая",
@@ -46,7 +46,7 @@ const products = [
     category: "pots",
     description: "Минималистичное кашпо из матовой керамики.",
     price: 1490,
-    image: "./assets/images/product-04.webp",
+    image: "./assets/images/bg.jpg",
   },
   {
     id: 5,
@@ -54,7 +54,7 @@ const products = [
     category: "pots",
     description: "Лаконичный горшок для небольших комнатных растений.",
     price: 1190,
-    image: "./assets/images/product-05.webp",
+    image: "./assets/images/bg.jpg",
   },
   {
     id: 6,
@@ -62,7 +62,7 @@ const products = [
     category: "pots",
     description: "Декоративное кашпо для создания зелёных композиций.",
     price: 890,
-    image: "./assets/images/product-06.webp",
+    image: "./assets/images/bg.jpg",
   },
 
   {
@@ -71,7 +71,7 @@ const products = [
     category: "soil",
     description: "Питательная почвенная смесь для комнатных растений.",
     price: 590,
-    image: "./assets/images/product-07.webp",
+    image: "./assets/images/bg.jpg",
   },
   {
     id: 8,
@@ -79,7 +79,7 @@ const products = [
     category: "soil",
     description: "Минеральная добавка для улучшения структуры грунта.",
     price: 390,
-    image: "./assets/images/product-08.webp",
+    image: "./assets/images/bg.jpg",
   },
   {
     id: 9,
@@ -87,7 +87,7 @@ const products = [
     category: "soil",
     description: "Универсальная подкормка для домашних растений.",
     price: 450,
-    image: "./assets/images/product-09.webp",
+    image: "./assets/images/bg.jpg",
   },
 
   {
@@ -96,7 +96,7 @@ const products = [
     category: "tools",
     description: "Компактный инструмент для аккуратной обрезки.",
     price: 790,
-    image: "./assets/images/product-10.webp",
+    image: "./assets/images/bg.jpg",
   },
   {
     id: 11,
@@ -104,7 +104,7 @@ const products = [
     category: "tools",
     description: "Удобный распылитель для ухода за растениями.",
     price: 490,
-    image: "./assets/images/product-11.webp",
+    image: "./assets/images/bg.jpg",
   },
   {
     id: 12,
@@ -112,22 +112,140 @@ const products = [
     category: "tools",
     description: "Комплект инструментов для пересадки и ухода.",
     price: 990,
-    image: "./assets/images/product-12.webp",
+    image: "./assets/images/bg.jpg",
   },
 ];
 
 const linksContainerNode = document.getElementById("links-container");
-
-console.log(Object.entries(categoryLabels))
+const selectFilter = document.getElementById("selectFilter");
+const catalogNode = document.querySelector(".catalog");
+const catalogInputNode = document.querySelector("#catalogInput");
+const selectSort = document.getElementById("selectSort");
+let selectedCategory = "all";
+let searchQuery = "";
+let selectedSort = "default";
 
 const updateCategories = () => {
   for (const [category, label] of Object.entries(categoryLabels)) {
-    const categoryButton = document.createElement(`button`)
-    categoryButton.textContent = label
-    categoryButton.type = "button"
+    const categoryButton = document.createElement(`button`);
+    categoryButton.textContent = label;
+    categoryButton.type = "button";
     categoryButton.setAttribute("data-category", category);
-    linksContainerNode.append(categoryButton)
+    linksContainerNode.append(categoryButton);
+
+    const filterOption = document.createElement(`option`);
+    filterOption.textContent = label;
+    filterOption.value = category;
+    selectFilter.appendChild(filterOption);
   }
 };
 
-updateCategories()
+const toCart = (id) => {
+  console.log(`в корзину положен товар ${id}`);
+};
+
+const updateCatalog = (items) => {
+  catalogNode.innerHTML = ``;
+  for (const product of items) {
+    const card = document.createElement("div");
+    card.classList.add("card");
+
+    const cardTop = document.createElement("div");
+    cardTop.classList.add("card-top");
+
+    const image = document.createElement("img");
+    image.src = product.image;
+
+    const name = document.createElement("h3");
+    name.classList.add("card-name");
+    name.textContent = product.name;
+
+    if (product.difficulty) {
+      const difficulty = document.createElement("p");
+      difficulty.classList.add("card-difficulty");
+      if (product.difficulty === "Лёгкая") {
+        difficulty.classList.add("card-difficulty-green");
+      } else if (product.difficulty === "Средняя") {
+        difficulty.classList.add("card-difficulty-yellow");
+      } else if (product.difficulty === "Сложная") {
+        difficulty.classList.add("card-difficulty-red");
+      }
+      difficulty.textContent = product.difficulty;
+
+      cardTop.append(difficulty);
+    }
+
+    cardTop.append(image, name);
+
+    const cardBottom = document.createElement("div");
+    cardBottom.classList.add("card-bottom");
+
+    const description = document.createElement("p");
+    description.textContent = product.description;
+
+    const button = document.createElement("button");
+    button.textContent = `${product.price} ₽`;
+    button.addEventListener("click", () => toCart(product.id));
+
+    cardBottom.append(description, button);
+    card.append(cardTop, cardBottom);
+
+    catalogNode.append(card);
+  }
+};
+
+catalogInputNode.addEventListener("input", () => {
+  searchQuery = catalogInputNode.value.toLowerCase().trim();
+  const filteredProducts = products.filter(
+    (product) =>
+      product.name.toLowerCase().includes(searchQuery) ||
+      product.description.toLowerCase().includes(searchQuery),
+  );
+
+  updateCatalog(filteredProducts);
+});
+
+selectFilter.addEventListener("change", () => {
+  selectedCategory = selectFilter.value;
+  if (selectFilter.value.toLowerCase() === "all") {
+    updateCatalog(products);
+  } else {
+    updateCatalog(
+      products.filter((product) => product.category === selectFilter.value),
+    );
+  }
+});
+
+selectSort.addEventListener("change", () => {
+  selectedSort = selectSort.value;
+  filterProducts();
+});
+
+const filterProducts = () => {
+  const filteredProducts = products.filter(
+    (product) =>
+      (selectedCategory === "all" || product.category === selectedCategory) &&
+      (product.name.toLowerCase().includes(searchQuery) ||
+        product.description.toLowerCase().includes(searchQuery)),
+  );
+
+  switch (selectedSort) {
+    case "price-asc":
+      filteredProducts.sort((a, b) => a.price - b.price);
+      break;
+    case "price-desc":
+      filteredProducts.sort((a, b) => b.price - a.price);
+      break;
+    case "name-asc":
+      filteredProducts.sort((a, b) => a.name.localeCompare(b.name, "ru"));
+      break;
+    case "name-desc":
+      filteredProducts.sort((a, b) => b.name.localeCompare(a.name, "ru"));
+      break;
+  }
+
+  updateCatalog(filteredProducts);
+};
+
+updateCategories();
+updateCatalog(products);
