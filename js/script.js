@@ -121,27 +121,49 @@ const selectFilter = document.getElementById("selectFilter");
 const catalogNode = document.querySelector(".catalog");
 const catalogInputNode = document.querySelector("#catalogInput");
 const selectSort = document.getElementById("selectSort");
+const cartBtn = document.getElementById("cartBtn");
+const cartContainer = document.querySelector(".cart-container");
+
 let selectedCategory = "all";
 let searchQuery = "";
 let selectedSort = "default";
+let cart = [];
+let cartIsOpen = false;
 
 const updateCategories = () => {
   for (const [category, label] of Object.entries(categoryLabels)) {
-    const categoryButton = document.createElement(`button`);
+    const categoryButton = document.createElement(`a`);
     categoryButton.textContent = label;
-    categoryButton.type = "button";
+    categoryButton.href = "#catalog";
     categoryButton.setAttribute("data-category", category);
     linksContainerNode.append(categoryButton);
-
     const filterOption = document.createElement(`option`);
     filterOption.textContent = label;
     filterOption.value = category;
     selectFilter.appendChild(filterOption);
+
+    categoryButton.addEventListener("click", () => {
+      searchQuery = "";
+      selectedSort = "default";
+      selectedCategory = category;
+      catalogInputNode.value = "";
+      selectSort.value = "default";
+      selectFilter.value = category;
+      filterProducts();
+    });
   }
 };
 
 const toCart = (id) => {
-  console.log(`в корзину положен товар ${id}`);
+  const cartItem = cart.find((product) => product.id === id);
+  cartItem
+    ? cartItem.quantity++
+    : cart.push({
+        ...products.find((product) => product.id === id),
+        quantity: 1,
+      });
+  console.log(cart);
+  updateCart();
 };
 
 const updateCatalog = (items) => {
@@ -249,3 +271,54 @@ const filterProducts = () => {
 
 updateCategories();
 updateCatalog(products);
+
+cartBtn.addEventListener("click", () => {
+  cartContainer.classList.toggle("active");
+});
+
+const changeQuantity = (char, id) => {
+  const item = cart.find((product) => product.id === id);
+  if (char === "+") {
+    item.quantity++;
+  } else if (char === "-" && item.quantity > 1) {
+    item.quantity--;
+  } else {
+    cart.splice(cart.indexOf(item), 1);
+  }
+  updateCart();
+};
+
+const updateCart = () => {
+  document.querySelector("#cart").innerHTML = ``;
+  if (cart.length === 0) {
+    document.querySelector("#cart").innerHTML =
+      `<div class="product-cart-container"><p class="cart-empty">Корзина еще пуста, самое время что-то добавить!</p>
+    </div>`;
+  } else {
+    for (const product of cart) {
+      document.querySelector("#cart").innerHTML += `
+    <div class="product-cart-container">
+        <div>
+        <img src="${product.image}">
+        <p>${product.name}</p>
+        </div>
+        <div>
+        <div>
+            <p class="product-cart-desc">Количество</p>
+            <p class="product-cart-quantity">
+                <button onclick="changeQuantity('-', ${product.id})">-</button>
+                ${product.quantity} шт.
+                <button onclick="changeQuantity('+', ${product.id})">+</button></p>
+        </div>
+        <div>
+            <p class="product-cart-desc">Общая сумма</p>
+            <p class="product-cart-price">${product.price * product.quantity} ₽</p>
+        </div>
+        </div>
+    </div>
+    `;
+    }
+  }
+};
+
+updateCart();
