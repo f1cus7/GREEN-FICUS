@@ -123,6 +123,7 @@ const catalogInputNode = document.querySelector("#catalogInput");
 const selectSort = document.getElementById("selectSort");
 const cartBtn = document.getElementById("cartBtn");
 const cartContainer = document.querySelector(".cart-container");
+const cartHeaderCount = document.getElementById('cart-header-count');
 
 let selectedCategory = "all";
 let searchQuery = "";
@@ -154,6 +155,14 @@ const updateCategories = () => {
   }
 };
 
+const cartLength = () => {
+  let val = 0;
+  for (const el of cart) {
+    val += Number(el.quantity)
+  }
+  return val
+}
+
 const toCart = (id) => {
   const cartItem = cart.find((product) => product.id === id);
   cartItem
@@ -162,8 +171,9 @@ const toCart = (id) => {
         ...products.find((product) => product.id === id),
         quantity: 1,
       });
-  console.log(cart);
+  cartHeaderCount.style.display = 'flex';
   updateCart();
+  cartHeaderCount.textContent = cartLength();
 };
 
 const updateCatalog = (items) => {
@@ -280,8 +290,10 @@ const changeQuantity = (char, id) => {
   const item = cart.find((product) => product.id === id);
   if (char === "+") {
     item.quantity++;
+  cartHeaderCount.textContent = cartLength();
   } else if (char === "-" && item.quantity > 1) {
     item.quantity--;
+  cartHeaderCount.textContent = cartLength();
   } else {
     cart.splice(cart.indexOf(item), 1);
   }
@@ -289,13 +301,21 @@ const changeQuantity = (char, id) => {
 };
 
 const updateCart = () => {
+  cartLength()
+    let fullprice = 0;
   document.querySelector("#cart").innerHTML = ``;
+  document.querySelector('#fullprice').innerHTML = ``;
+  document.querySelector('#btn-buy-next').innerHTML = ``;
+  document.querySelector('#btn-buy-next').disabled = true;
   if (cart.length === 0) {
     document.querySelector("#cart").innerHTML =
       `<div class="product-cart-container"><p class="cart-empty">Корзина еще пуста, самое время что-то добавить!</p>
     </div>`;
+  document.querySelector('#btn-buy-next').style.display = 'none';
+  cartHeaderCount.style.display = 'none';
   } else {
     for (const product of cart) {
+      fullprice += product.price * product.quantity
       document.querySelector("#cart").innerHTML += `
     <div class="product-cart-container">
         <div>
@@ -318,7 +338,15 @@ const updateCart = () => {
     </div>
     `;
     }
+
+    document.querySelector('#fullprice').innerHTML = `
+    <div>Итого: <span>${fullprice} ₽</span></div>`
+  document.querySelector('#btn-buy-next').innerHTML = `Перейти к оформлению`;
+  document.querySelector('#btn-buy-next').disabled = false;
+  document.querySelector('#btn-buy-next').style.display = 'block';
   }
 };
 
 updateCart();
+
+
