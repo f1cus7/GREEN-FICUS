@@ -350,3 +350,50 @@ const updateCart = () => {
 updateCart();
 
 
+document.querySelector('#btn-buy-next').addEventListener('click', () => {
+  document.querySelector('.cart-container').innerHTML = `
+  <div class="payment-section">
+  <h4>Для оплаты и получения своего заказа просим заполнить ваши данные ниже:</h4>
+
+  <form>
+  <label>
+    <p>Фамилия</p>
+    <input type="text" placeholder="Не пытайтесь скрыться" name="surname" required/>
+  </label>
+  <label>
+    <p>Имя</p>
+    <input type="text" placeholder="Мы уже знаем" required/>
+  </label>
+  <label>
+    <p>Отчество</p>
+    <input type="text" placeholder="Мы проверим" required/>
+  </label>
+  <label>
+    <p>Дата рождения</p>
+    <input type="date" placeholder="" required/>
+  </label>
+  <label>
+    <p>Серия и номер паспорта</p>
+    <input type="text" maxlength="10" minlength="10" inputmode="numeric" pattern="[0-9]{10}" placeholder="Весёлые 10 циферок" required/>
+  </label>
+  <label>
+    <p>Время когда вы зачастую находитесь вне дома</p>
+    <textarea type="text" placeholder="А может мы любим гулять в одно и то же время!" required></textarea>
+  </label>
+  <label>
+    <p>Где находится запасной ключ от квартиры?</p>
+    <input type="text" placeholder="Мы никому не расскажем" required/>
+  </label>
+  <label>
+    <p>Насколько вы доверяете курьеру?</p>
+    <input type="range" min="0" max="100" required/>
+  </label>
+  <label>
+    <p>Где вы будете завтра в 14:00?</p>
+    <input type="text" placeholder="Мы просто уточняем" required/>
+  </label>
+  <button id="lastPage">Завершить оформление</button>
+  </form>
+  </div>
+  `;
+})
