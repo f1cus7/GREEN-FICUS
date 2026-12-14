@@ -128,8 +128,12 @@ const cartHeaderCount = document.getElementById("cart-header-count");
 let selectedCategory = "all";
 let searchQuery = "";
 let selectedSort = "default";
-let cart = [];
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
 let cartIsOpen = false;
+
+const saveCart = () => {
+  localStorage.setItem("cart", JSON.stringify(cart));
+};
 
 const updateCategories = () => {
   for (const [category, label] of Object.entries(categoryLabels)) {
@@ -163,6 +167,11 @@ const cartLength = () => {
   return val;
 };
 
+if (cartLength() > 0) {
+  cartHeaderCount.style.display = "flex";
+  cartHeaderCount.textContent = cartLength();
+}
+
 const toCart = (id) => {
   const cartItem = cart.find((product) => product.id === id);
   cartItem
@@ -173,6 +182,7 @@ const toCart = (id) => {
       });
   cartHeaderCount.style.display = "flex";
   updateCart();
+  saveCart()
   cartHeaderCount.textContent = cartLength();
 };
 
@@ -296,8 +306,10 @@ const changeQuantity = (char, id) => {
     cartHeaderCount.textContent = cartLength();
   } else {
     cart.splice(cart.indexOf(item), 1);
+    saveCart()
   }
   updateCart();
+  saveCart()
 };
 
 const updateCart = () => {
@@ -354,7 +366,7 @@ document.querySelector("#btn-buy-next").addEventListener("click", () => {
   <div class="payment-section">
   <h4>Для оплаты и получения своего заказа просим заполнить ваши данные ниже:</h4>
 
-  <form>
+  <form id="orderForm">
   <label>
     <p>Фамилия</p>
     <input type="text" placeholder="Не пытайтесь скрыться" name="surname" required/>
@@ -391,20 +403,22 @@ document.querySelector("#btn-buy-next").addEventListener("click", () => {
     <p>Где вы будете завтра в 14:00?</p>
     <input type="text" placeholder="Мы просто уточняем" required/>
   </label>
-  <button id="lastPage">Завершить оформление</button>
+  <button type="submit" id="lastPage">Завершить оформление</button>
   </form>
   </div>
   `;
 
-  document.querySelector("#lastPage").addEventListener("click", (e) => {
-    e.preventDefault();
-    document.querySelector(".cart-container").innerHTML = `
-  <div class="thx-container">
-    <h2>Спасибо за оформление заказа!</h2>
-    <h3>Мы постараемся доставить ваш заказ в ближайшие сроки</h3>
-    <p>Или нет</p>
-    <button id="buyMore">Купить еще</button>
-  <div>`;
+  document.querySelector("#orderForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  document.querySelector(".cart-container").innerHTML = `
+    <div class="thx-container">
+      <h2>Спасибо за оформление заказа!</h2>
+      <h3>Мы постараемся доставить ваш заказ в ближайшие сроки</h3>
+      <p>Или нет</p>
+      <button id="buyMore">Купить еще</button>
+    </div>
+  `;
 
     document.querySelector("#buyMore").addEventListener("click", () => {
       document.querySelector(".cart-container").innerHTML = `
