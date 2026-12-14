@@ -895,3 +895,17 @@ footer {
 .payment-section form button:active {
   background-color: var(--text);
 }
+
+.thx-container {
+  margin-left: 10px;
+  margin-right: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
+}
+
+.thx-container * {
+ text-align: center;
+}
