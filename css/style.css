@@ -676,9 +676,10 @@ footer {
 
 .product-cart-container img {
   width: 50%;
-  height: auto;
+  height: 15vh;
   object-fit: cover;
   border-radius: 10px;
+  flex-shrink: 0;
 }
 
 .product-cart-desc {
@@ -908,4 +909,30 @@ footer {
 
 .thx-container * {
  text-align: center;
+}
+
+.thx-container p {
+  text-decoration: line-through;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+#buyMore {
+  background-color: var(--accent);
+  color: var(--bg-second);
+  border: none;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 20px;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.3s;
+}
+
+#buyMore:hover {
+  background-color: var(--text-active);
+}
+
+#buyMore:active {
+  background-color: var(--text);
 }

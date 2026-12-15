@@ -12,7 +12,7 @@ const products = [
     category: "plants",
     description: "Тропическое растение с крупными резными листьями.",
     price: 2490,
-    image: "./assets/images/bg.jpg",
+    image: "./assets/images/1.jpg",
     light: "Яркий рассеянный свет",
     watering: "После подсыхания верхнего слоя грунта",
     difficulty: "Средняя",
@@ -23,7 +23,7 @@ const products = [
     category: "plants",
     description: "Неприхотливое растение с плотными глянцевыми листьями.",
     price: 1890,
-    image: "./assets/images/bg.jpg",
+    image: "./assets/images/2.jpg",
     light: "Рассеянный свет или полутень",
     watering: "После полного подсыхания грунта",
     difficulty: "Лёгкая",
@@ -34,7 +34,7 @@ const products = [
     category: "plants",
     description: "Стильное растение с вертикальными мечевидными листьями.",
     price: 1290,
-    image: "./assets/images/bg.jpg",
+    image: "./assets/images/3.jpg",
     light: "От полутени до яркого рассеянного света",
     watering: "После полного просыхания грунта",
     difficulty: "Лёгкая",
@@ -46,7 +46,7 @@ const products = [
     category: "pots",
     description: "Минималистичное кашпо из матовой керамики.",
     price: 1490,
-    image: "./assets/images/bg.jpg",
+    image: "./assets/images/4.jpg",
   },
   {
     id: 5,
@@ -54,7 +54,7 @@ const products = [
     category: "pots",
     description: "Лаконичный горшок для небольших комнатных растений.",
     price: 1190,
-    image: "./assets/images/bg.jpg",
+    image: "./assets/images/5.jpg",
   },
   {
     id: 6,
@@ -62,7 +62,7 @@ const products = [
     category: "pots",
     description: "Декоративное кашпо для создания зелёных композиций.",
     price: 890,
-    image: "./assets/images/bg.jpg",
+    image: "./assets/images/6.jpg",
   },
 
   {
@@ -71,7 +71,7 @@ const products = [
     category: "soil",
     description: "Питательная почвенная смесь для комнатных растений.",
     price: 590,
-    image: "./assets/images/bg.jpg",
+    image: "./assets/images/7.jpg",
   },
   {
     id: 8,
@@ -79,7 +79,7 @@ const products = [
     category: "soil",
     description: "Минеральная добавка для улучшения структуры грунта.",
     price: 390,
-    image: "./assets/images/bg.jpg",
+    image: "./assets/images/8.jpg",
   },
   {
     id: 9,
@@ -87,7 +87,7 @@ const products = [
     category: "soil",
     description: "Универсальная подкормка для домашних растений.",
     price: 450,
-    image: "./assets/images/bg.jpg",
+    image: "./assets/images/9.jpg",
   },
 
   {
@@ -96,7 +96,7 @@ const products = [
     category: "tools",
     description: "Компактный инструмент для аккуратной обрезки.",
     price: 790,
-    image: "./assets/images/bg.jpg",
+    image: "./assets/images/10.jpg",
   },
   {
     id: 11,
@@ -104,7 +104,7 @@ const products = [
     category: "tools",
     description: "Удобный распылитель для ухода за растениями.",
     price: 490,
-    image: "./assets/images/bg.jpg",
+    image: "./assets/images/11.jpg",
   },
   {
     id: 12,
@@ -112,7 +112,7 @@ const products = [
     category: "tools",
     description: "Комплект инструментов для пересадки и ухода.",
     price: 990,
-    image: "./assets/images/bg.jpg",
+    image: "./assets/images/12.jpg",
   },
 ];
 
@@ -182,7 +182,7 @@ const toCart = (id) => {
       });
   cartHeaderCount.style.display = "flex";
   updateCart();
-  saveCart()
+  saveCart();
   cartHeaderCount.textContent = cartLength();
 };
 
@@ -306,10 +306,10 @@ const changeQuantity = (char, id) => {
     cartHeaderCount.textContent = cartLength();
   } else {
     cart.splice(cart.indexOf(item), 1);
-    saveCart()
+    saveCart();
   }
   updateCart();
-  saveCart()
+  saveCart();
 };
 
 const updateCart = () => {
@@ -361,8 +361,9 @@ const updateCart = () => {
 
 updateCart();
 
-document.querySelector("#btn-buy-next").addEventListener("click", () => {
-  document.querySelector(".cart-container").innerHTML = `
+cartContainer.addEventListener("click", (e) => {
+  if (e.target.id === "btn-buy-next") {
+    document.querySelector(".cart-container").innerHTML = `
   <div class="payment-section">
   <h4>Для оплаты и получения своего заказа просим заполнить ваши данные ниже:</h4>
 
@@ -408,10 +409,10 @@ document.querySelector("#btn-buy-next").addEventListener("click", () => {
   </div>
   `;
 
-  document.querySelector("#orderForm").addEventListener("submit", (e) => {
-  e.preventDefault();
+    document.querySelector("#orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
 
-  document.querySelector(".cart-container").innerHTML = `
+      document.querySelector(".cart-container").innerHTML = `
     <div class="thx-container">
       <h2>Спасибо за оформление заказа!</h2>
       <h3>Мы постараемся доставить ваш заказ в ближайшие сроки</h3>
@@ -419,14 +420,16 @@ document.querySelector("#btn-buy-next").addEventListener("click", () => {
       <button id="buyMore">Купить еще</button>
     </div>
   `;
+    });
+  }
 
-    document.querySelector("#buyMore").addEventListener("click", () => {
+  if (e.target.id === "buyMore") {
       document.querySelector(".cart-container").innerHTML = `
         <h3>Корзина</h3><div id="cart"><div class="product-cart-container"><p class="cart-empty">Корзина еще пуста, самое время что-то добавить!</p>
     </div></div><div id="fullprice"></div><button id="btn-buy-next" style="display: block;">Перейти к оформлению</button>`;
       cart = [];
+      saveCart();
       document.querySelector("#btn-buy-next").style.display = "none";
       cartHeaderCount.style.display = "none";
-    });
-  });
+  }
 });
